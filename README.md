@@ -125,7 +125,7 @@ classDiagram
         +String nome
         +String login
         +String senha
-        +Role role
+        +getRole() Role
     }
     class Aluno { +String matricula +String cursoId }
     class Professor { +String registro }

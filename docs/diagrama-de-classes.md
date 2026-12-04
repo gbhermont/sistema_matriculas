@@ -8,7 +8,7 @@ classDiagram
         +String nome
         +String login
         +String senha
-        +Role role
+        +getRole() Role
     }
 
     class Aluno {
@@ -113,6 +113,10 @@ classDiagram
     PeriodoMatricula "1" --> "*" NotificacaoCobranca : gera
     Aluno "1" --> "*" NotificacaoCobranca : cobrado
 ```
+
+## Mapeamento objeto-documento
+
+A herança de `Usuario` é implementada como classe **abstrata** com as subclasses concretas `Aluno`, `Professor` e `Secretaria`. No MongoDB, as três são persistidas na mesma coleção `usuarios`; o Spring Data grava o tipo concreto no campo discriminador `_class`, o que permite recuperar o objeto já na subclasse correta (persistência polimórfica). O perfil (`Role`) é **derivado** do tipo concreto via `getRole()`, em vez de armazenado como campo, garantindo que modelo e código fiquem consistentes.
 
 ## Regras de negócio refletidas no modelo
 

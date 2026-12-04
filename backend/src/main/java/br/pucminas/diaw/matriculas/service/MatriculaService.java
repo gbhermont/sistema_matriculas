@@ -1,6 +1,7 @@
 package br.pucminas.diaw.matriculas.service;
 
 import br.pucminas.diaw.matriculas.config.AppProperties;
+import br.pucminas.diaw.matriculas.domain.Aluno;
 import br.pucminas.diaw.matriculas.domain.Disciplina;
 import br.pucminas.diaw.matriculas.domain.Matricula;
 import br.pucminas.diaw.matriculas.domain.PeriodoMatricula;
@@ -140,9 +141,10 @@ public class MatriculaService {
         List<Matricula> matriculas = matriculaRepository
                 .findByDisciplinaIdAndStatus(disciplinaId, StatusMatricula.ATIVA);
         return matriculas.stream().map(m -> {
-            Usuario aluno = usuarioService.buscarEntidade(m.getAlunoId());
+            Usuario usuario = usuarioService.buscarEntidade(m.getAlunoId());
+            String matricula = (usuario instanceof Aluno a) ? a.getMatricula() : null;
             return new AlunoMatriculadoResponse(
-                    aluno.getId(), aluno.getNome(), aluno.getMatricula(), m.getTipo());
+                    usuario.getId(), usuario.getNome(), matricula, m.getTipo());
         }).toList();
     }
 

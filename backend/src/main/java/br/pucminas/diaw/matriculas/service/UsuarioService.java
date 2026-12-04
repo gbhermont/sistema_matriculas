@@ -1,5 +1,8 @@
 package br.pucminas.diaw.matriculas.service;
 
+import br.pucminas.diaw.matriculas.domain.Aluno;
+import br.pucminas.diaw.matriculas.domain.Professor;
+import br.pucminas.diaw.matriculas.domain.Secretaria;
 import br.pucminas.diaw.matriculas.domain.Usuario;
 import br.pucminas.diaw.matriculas.domain.enums.Role;
 import br.pucminas.diaw.matriculas.dto.UsuarioDtos.CriarUsuarioRequest;
@@ -27,16 +30,36 @@ public class UsuarioService {
         if (usuarioRepository.existsByLogin(req.login())) {
             throw new RegraNegocioException("Já existe um usuário com o login '" + req.login() + "'.");
         }
-        Usuario u = new Usuario();
+        Usuario u = instanciarPorPerfil(req);
         u.setNome(req.nome());
         u.setLogin(req.login());
         u.setSenha(passwordEncoder.encode(req.senha()));
-        u.setRole(req.role());
-        u.setMatricula(req.matricula());
-        u.setCursoId(req.cursoId());
-        u.setRegistro(req.registro());
-        u.setSetor(req.setor());
         return toResponse(usuarioRepository.save(u));
+    }
+
+    /** Cria a subclasse concreta de {@link Usuario} de acordo com o perfil informado. */
+    private Usuario instanciarPorPerfil(CriarUsuarioRequest req) {
+        if (req.role() == null) {
+            throw new RegraNegocioException("O perfil (role) é obrigatório.");
+        }
+        return switch (req.role()) {
+            case ALUNO -> {
+                Aluno a = new Aluno();
+                a.setMatricula(req.matricula());
+                a.setCursoId(req.cursoId());
+                yield a;
+            }
+            case PROFESSOR -> {
+                Professor p = new Professor();
+                p.setRegistro(req.registro());
+                yield p;
+            }
+            case SECRETARIA -> {
+                Secretaria s = new Secretaria();
+                s.setSetor(req.setor());
+                yield s;
+            }
+        };
     }
 
     public List<UsuarioResponse> listar() {
@@ -44,7 +67,10 @@ public class UsuarioService {
     }
 
     public List<UsuarioResponse> listarPorRole(Role role) {
-        return usuarioRepository.findByRole(role).stream().map(UsuarioService::toResponse).toList();
+        return usuarioRepository.findAll().stream()
+                .filter(u -> u.getRole() == role)
+                .map(UsuarioService::toResponse)
+                .toList();
     }
 
     public Usuario buscarEntidade(String id) {
@@ -57,8 +83,17 @@ public class UsuarioService {
     }
 
     public static UsuarioResponse toResponse(Usuario u) {
+        String matricula = null, cursoId = null, registro = null, setor = null;
+        if (u instanceof Aluno a) {
+            matricula = a.getMatricula();
+            cursoId = a.getCursoId();
+        } else if (u instanceof Professor p) {
+            registro = p.getRegistro();
+        } else if (u instanceof Secretaria s) {
+            setor = s.getSetor();
+        }
         return new UsuarioResponse(
                 u.getId(), u.getNome(), u.getLogin(), u.getRole(),
-                u.getMatricula(), u.getCursoId(), u.getRegistro(), u.getSetor());
+                matricula, cursoId, registro, setor);
     }
 }

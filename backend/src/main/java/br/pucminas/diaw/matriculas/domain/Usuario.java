@@ -1,22 +1,25 @@
 package br.pucminas.diaw.matriculas.domain;
 
 import br.pucminas.diaw.matriculas.domain.enums.Role;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 /**
- * Entidade base de todos os usuários do sistema (Aluno, Professor, Secretaria).
- * Mapeada em uma única coleção "usuarios" com o campo {@code role} discriminando o perfil.
+ * Entidade base e abstrata de todos os usuários do sistema.
+ * As subclasses concretas ({@link Aluno}, {@link Professor}, {@link Secretaria})
+ * são persistidas na mesma coleção "usuarios"; o Spring Data MongoDB grava o
+ * tipo concreto no campo discriminador {@code _class}, refletindo a herança do
+ * diagrama de classes.
  */
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
-@AllArgsConstructor
 @Document(collection = "usuarios")
-public class Usuario {
+public abstract class Usuario {
 
     @Id
     private String id;
@@ -29,19 +32,6 @@ public class Usuario {
     /** Hash BCrypt da senha. */
     private String senha;
 
-    private Role role;
-
-    // --- Campos específicos por perfil (usados conforme a role) ---
-
-    /** Aluno: número de matrícula acadêmica. */
-    private String matricula;
-
-    /** Aluno: curso ao qual pertence. */
-    private String cursoId;
-
-    /** Professor: registro funcional. */
-    private String registro;
-
-    /** Secretaria: setor. */
-    private String setor;
+    /** Perfil do usuário, derivado do tipo concreto. */
+    public abstract Role getRole();
 }

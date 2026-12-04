@@ -1,10 +1,9 @@
 package br.pucminas.diaw.matriculas;
 
+import br.pucminas.diaw.matriculas.domain.Aluno;
 import br.pucminas.diaw.matriculas.domain.Disciplina;
 import br.pucminas.diaw.matriculas.domain.Matricula;
 import br.pucminas.diaw.matriculas.domain.PeriodoMatricula;
-import br.pucminas.diaw.matriculas.domain.Usuario;
-import br.pucminas.diaw.matriculas.domain.enums.Role;
 import br.pucminas.diaw.matriculas.domain.enums.StatusMatricula;
 import br.pucminas.diaw.matriculas.domain.enums.TipoMatricula;
 import br.pucminas.diaw.matriculas.exception.RegraNegocioException;
@@ -43,11 +42,10 @@ class MatriculaServiceTest {
         usuarioRepository.deleteAll();
         periodoRepository.deleteAll();
 
-        Usuario aluno = new Usuario();
+        Aluno aluno = new Aluno();
         aluno.setNome("Aluno Teste");
         aluno.setLogin("aluno.teste");
         aluno.setSenha("x");
-        aluno.setRole(Role.ALUNO);
         aluno.setMatricula("T-001");
         alunoId = usuarioRepository.save(aluno).getId();
 

@@ -1,10 +1,12 @@
 package br.pucminas.diaw.matriculas.config;
 
+import br.pucminas.diaw.matriculas.domain.Aluno;
 import br.pucminas.diaw.matriculas.domain.Curso;
 import br.pucminas.diaw.matriculas.domain.Disciplina;
 import br.pucminas.diaw.matriculas.domain.PeriodoMatricula;
+import br.pucminas.diaw.matriculas.domain.Professor;
+import br.pucminas.diaw.matriculas.domain.Secretaria;
 import br.pucminas.diaw.matriculas.domain.Usuario;
-import br.pucminas.diaw.matriculas.domain.enums.Role;
 import br.pucminas.diaw.matriculas.repository.CursoRepository;
 import br.pucminas.diaw.matriculas.repository.DisciplinaRepository;
 import br.pucminas.diaw.matriculas.repository.PeriodoMatriculaRepository;
@@ -54,11 +56,13 @@ public class DataSeeder implements CommandLineRunner {
         }
         log.info("Banco vazio: populando dados iniciais de demonstração...");
 
-        Usuario secretaria = novoUsuario("Secretaria Central", "secretaria", Role.SECRETARIA);
+        Secretaria secretaria = new Secretaria();
+        preencher(secretaria, "Secretaria Central", "secretaria");
         secretaria.setSetor("Secretaria Acadêmica");
         usuarioRepository.save(secretaria);
 
-        Usuario professor = novoUsuario("Prof. João Aramuni", "professor", Role.PROFESSOR);
+        Professor professor = new Professor();
+        preencher(professor, "Prof. João Aramuni", "professor");
         professor.setRegistro("PROF-001");
         professor = usuarioRepository.save(professor);
 
@@ -67,7 +71,8 @@ public class DataSeeder implements CommandLineRunner {
                 .creditos(240)
                 .build());
 
-        Usuario aluno = novoUsuario("Aluno Exemplo", "aluno", Role.ALUNO);
+        Aluno aluno = new Aluno();
+        preencher(aluno, "Aluno Exemplo", "aluno");
         aluno.setMatricula("2026001");
         aluno.setCursoId(curso.getId());
         usuarioRepository.save(aluno);
@@ -101,12 +106,9 @@ public class DataSeeder implements CommandLineRunner {
         log.info("Dados iniciais criados. Logins: secretaria/123456, professor/123456, aluno/123456");
     }
 
-    private Usuario novoUsuario(String nome, String login, Role role) {
-        Usuario u = new Usuario();
+    private void preencher(Usuario u, String nome, String login) {
         u.setNome(nome);
         u.setLogin(login);
         u.setSenha(passwordEncoder.encode("123456"));
-        u.setRole(role);
-        return u;
     }
 }
