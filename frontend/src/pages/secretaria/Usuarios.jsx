@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import api from '../../services/api'
+import { useToast } from '../../context/ToastContext'
 
 const vazio = {
   nome: '', login: '', senha: '', role: 'ALUNO',
@@ -10,7 +11,7 @@ export default function Usuarios() {
   const [usuarios, setUsuarios] = useState([])
   const [cursos, setCursos] = useState([])
   const [form, setForm] = useState(vazio)
-  const [msg, setMsg] = useState(null)
+  const toast = useToast()
 
   async function carregar() {
     const [u, c] = await Promise.all([api.get('/usuarios'), api.get('/cursos')])
@@ -25,7 +26,6 @@ export default function Usuarios() {
 
   async function criar(e) {
     e.preventDefault()
-    setMsg(null)
     try {
       await api.post('/usuarios', {
         ...form,
@@ -35,19 +35,21 @@ export default function Usuarios() {
         setor: form.setor || null,
       })
       setForm(vazio)
-      setMsg({ tipo: 'success', texto: 'Usuário criado.' })
+      toast.success('Usuário criado.')
       carregar()
     } catch (err) {
-      setMsg({ tipo: 'error', texto: err.response?.data?.mensagem || 'Erro ao criar usuário.' })
+      toast.error(err.response?.data?.mensagem || 'Erro ao criar usuário.')
     }
   }
 
   return (
     <div>
-      <h1>Usuários</h1>
-      {msg && <div className={`alert ${msg.tipo}`}>{msg.texto}</div>}
+      <div className="page-header">
+        <h1>Usuários</h1>
+        <p className="subtitle">Cadastre alunos, professores e membros da secretaria.</p>
+      </div>
       <div className="card">
-        <h2>Novo usuário</h2>
+        <div className="card-title">Novo usuário</div>
         <form onSubmit={criar}>
           <div className="row">
             <div className="form-group" style={{ flex: 2 }}>
@@ -104,19 +106,21 @@ export default function Usuarios() {
         </form>
       </div>
       <div className="card">
-        <table>
-          <thead><tr><th>Nome</th><th>Login</th><th>Perfil</th><th>Extra</th></tr></thead>
-          <tbody>
-            {usuarios.map((u) => (
-              <tr key={u.id}>
-                <td>{u.nome}</td>
-                <td>{u.login}</td>
-                <td>{u.role}</td>
-                <td className="muted">{u.matricula || u.registro || u.setor || '-'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Nome</th><th>Login</th><th>Perfil</th><th>Extra</th></tr></thead>
+            <tbody>
+              {usuarios.map((u) => (
+                <tr key={u.id}>
+                  <td>{u.nome}</td>
+                  <td>{u.login}</td>
+                  <td><span className={`badge ${u.role === 'ALUNO' ? 'OPTATIVA' : u.role === 'PROFESSOR' ? 'OBRIGATORIA' : 'PLANEJADA'}`}>{u.role}</span></td>
+                  <td className="muted">{u.matricula || u.registro || u.setor || '-'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   )

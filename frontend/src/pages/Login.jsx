@@ -26,27 +26,30 @@ export default function Login() {
 
   return (
     <div className="login-wrapper">
-      <div className="card login-card">
-        <h1>📚 Sistema de Matrículas</h1>
-        <p className="muted" style={{ marginBottom: 16 }}>Entre com seu usuário e senha.</p>
+      <div className="login-card">
+        <div className="login-logo">🎓</div>
+        <h1>Sistema de Matrículas</h1>
+        <p className="subtitle" style={{ marginBottom: 22 }}>Entre com seu usuário e senha para continuar.</p>
         {erro && <div className="alert error">{erro}</div>}
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label>Usuário</label>
-            <input value={login} onChange={(e) => setLogin(e.target.value)} autoFocus required />
+            <input value={login} onChange={(e) => setLogin(e.target.value)} autoFocus required placeholder="ex.: aluno" />
           </div>
           <div className="form-group">
             <label>Senha</label>
-            <input type="password" value={senha} onChange={(e) => setSenha(e.target.value)} required />
+            <input type="password" value={senha} onChange={(e) => setSenha(e.target.value)} required placeholder="••••••" />
           </div>
-          <button type="submit" disabled={carregando} style={{ width: '100%' }}>
+          <button type="submit" disabled={carregando} style={{ width: '100%', marginTop: 4 }}>
             {carregando ? 'Entrando...' : 'Entrar'}
           </button>
         </form>
-        <p className="muted" style={{ marginTop: 16 }}>
-          Dados de teste: <br />
-          secretaria / 123456 · professor / 123456 · aluno / 123456
-        </p>
+        <div className="login-hint">
+          <strong>Contas de teste</strong><br />
+          secretaria / 123456<br />
+          professor / 123456<br />
+          aluno / 123456
+        </div>
       </div>
     </div>
   )
