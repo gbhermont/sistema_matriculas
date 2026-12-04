@@ -1,0 +1,7 @@
+# Perfil de demonstração com MongoDB embarcado (flapdoodle).
+# Ativado junto com o profile Maven dev-mongo.
+de:
+  flapdoodle:
+    mongodb:
+      embedded:
+        version: 7.0.4

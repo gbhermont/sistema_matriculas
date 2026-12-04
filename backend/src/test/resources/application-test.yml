@@ -1,0 +1,15 @@
+de:
+  flapdoodle:
+    mongodb:
+      embedded:
+        version: 7.0.4
+
+app:
+  jwt:
+    secret: chave-de-teste-com-no-minimo-32-bytes-abcdefgh
+    expiration-ms: 3600000
+  matricula:
+    max-obrigatorias: 4
+    max-optativas: 2
+    capacidade-maxima-disciplina: 60
+    minimo-para-ativar: 3

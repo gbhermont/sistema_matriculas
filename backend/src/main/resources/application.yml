@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sistema-matriculas
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/sistema_matriculas}
+      auto-index-creation: true
+
+app:
+  jwt:
+    # Em produção, defina via variável de ambiente APP_JWT_SECRET (mínimo 32 bytes).
+    secret: ${APP_JWT_SECRET:troque-esta-chave-secreta-em-producao-com-no-minimo-32-bytes}
+    expiration-ms: 86400000 # 24h
+  cors:
+    allowed-origins: ${APP_CORS_ORIGINS:http://localhost:5173}
+  matricula:
+    max-obrigatorias: 4
+    max-optativas: 2
+    capacidade-maxima-disciplina: 60
+    minimo-para-ativar: 3
+
+logging:
+  level:
+    org.springframework.data.mongodb.core.MongoTemplate: INFO
