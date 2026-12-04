@@ -35,6 +35,7 @@ classDiagram
         +String id
         +String nome
         +String codigo
+        +int creditos
         +String cursoId
         +String professorId
         +StatusDisciplina status
@@ -81,6 +82,7 @@ classDiagram
     class StatusDisciplina {
         <<enumeration>>
         PLANEJADA
+        ENCERRADA
         ATIVA
         CANCELADA
     }
@@ -121,7 +123,7 @@ A herança de `Usuario` é implementada como classe **abstrata** com as subclass
 ## Regras de negócio refletidas no modelo
 
 - **Aluno**: até **4** matrículas `OBRIGATORIA` e **2** `OPTATIVA` por período.
-- **Disciplina**: `capacidadeMaxima = 60`; ao atingir, não aceita novas matrículas. `minimoParaAtivar = 3`.
+- **Disciplina**: possui `creditos`; `capacidadeMaxima = 60` (ao atingir, passa a `ENCERRADA` e não aceita novas matrículas); `minimoParaAtivar = 3`.
 - **PeriodoMatricula**: matrícula e cancelamento só são permitidos com `aberto == true`.
 - **Fim do período**: disciplinas com `totalMatriculados() >= 3` tornam-se `ATIVA`; as demais `CANCELADA`.
 - **NotificacaoCobranca**: criada automaticamente quando o aluno concretiza matrícula no período.

@@ -89,6 +89,7 @@ public class DataSeeder implements CommandLineRunner {
             Disciplina d = disciplinaRepository.save(Disciplina.builder()
                     .nome(nome)
                     .codigo(String.format("DISC%03d", i++))
+                    .creditos(4)
                     .cursoId(curso.getId())
                     .professorId(professor.getId())
                     .build());

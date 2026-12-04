@@ -69,6 +69,10 @@ public class PeriodoService {
 
         List<Disciplina> disciplinas = disciplinaRepository.findAll();
         for (Disciplina d : disciplinas) {
+            // Processa apenas disciplinas da oferta corrente (ainda não decididas).
+            if (d.getStatus() != StatusDisciplina.PLANEJADA && d.getStatus() != StatusDisciplina.ENCERRADA) {
+                continue;
+            }
             long inscritos = matriculaRepository.countByDisciplinaIdAndStatus(d.getId(), StatusMatricula.ATIVA);
             if (inscritos >= d.getMinimoParaAtivar()) {
                 d.setStatus(StatusDisciplina.ATIVA);

@@ -4,6 +4,7 @@ import br.pucminas.diaw.matriculas.domain.Aluno;
 import br.pucminas.diaw.matriculas.domain.Disciplina;
 import br.pucminas.diaw.matriculas.domain.Matricula;
 import br.pucminas.diaw.matriculas.domain.PeriodoMatricula;
+import br.pucminas.diaw.matriculas.domain.enums.StatusDisciplina;
 import br.pucminas.diaw.matriculas.domain.enums.StatusMatricula;
 import br.pucminas.diaw.matriculas.domain.enums.TipoMatricula;
 import br.pucminas.diaw.matriculas.exception.RegraNegocioException;
@@ -60,6 +61,19 @@ class MatriculaServiceTest {
     private String novaDisciplina(String codigo) {
         return disciplinaRepository.save(Disciplina.builder()
                 .nome("Disc " + codigo).codigo(codigo).build()).getId();
+    }
+
+    private String novaDisciplinaCapacidade(String codigo, int capacidade) {
+        return disciplinaRepository.save(Disciplina.builder()
+                .nome("Disc " + codigo).codigo(codigo).capacidadeMaxima(capacidade).build()).getId();
+    }
+
+    private String novoAluno(String login) {
+        Aluno a = new Aluno();
+        a.setNome("Aluno " + login);
+        a.setLogin(login);
+        a.setSenha("x");
+        return usuarioRepository.save(a).getId();
     }
 
     @Test
@@ -125,5 +139,31 @@ class MatriculaServiceTest {
         matriculaService.matricular(alunoId, novaDisciplina("M1"), TipoMatricula.OBRIGATORIA);
         List<?> lista = matriculaService.minhasMatriculas(alunoId);
         assertThat(lista).hasSize(1);
+    }
+
+    @Test
+    void deveEncerrarAoAtingirCapacidadeMaxima() {
+        String disc = novaDisciplinaCapacidade("CAP2", 2);
+        matriculaService.matricular(alunoId, disc, TipoMatricula.OBRIGATORIA);
+        matriculaService.matricular(novoAluno("a2"), disc, TipoMatricula.OBRIGATORIA);
+
+        Disciplina d = disciplinaRepository.findById(disc).orElseThrow();
+        assertThat(d.getStatus()).isEqualTo(StatusDisciplina.ENCERRADA);
+
+        assertThatThrownBy(() -> matriculaService.matricular(novoAluno("a3"), disc, TipoMatricula.OBRIGATORIA))
+                .isInstanceOf(RegraNegocioException.class)
+                .hasMessageContaining("capacidade máxima");
+    }
+
+    @Test
+    void cancelarDeveReverterEncerradaParaPlanejada() {
+        String disc = novaDisciplinaCapacidade("CAP1", 1);
+        var m = matriculaService.matricular(alunoId, disc, TipoMatricula.OBRIGATORIA);
+        assertThat(disciplinaRepository.findById(disc).orElseThrow().getStatus())
+                .isEqualTo(StatusDisciplina.ENCERRADA);
+
+        matriculaService.cancelar(alunoId, m.id());
+        assertThat(disciplinaRepository.findById(disc).orElseThrow().getStatus())
+                .isEqualTo(StatusDisciplina.PLANEJADA);
     }
 }

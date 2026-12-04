@@ -8,6 +8,7 @@ public class DisciplinaDtos {
     public record DisciplinaRequest(
             @NotBlank String nome,
             @NotBlank String codigo,
+            @jakarta.validation.constraints.Min(0) int creditos,
             String cursoId,
             String professorId) {
     }
@@ -16,6 +17,7 @@ public class DisciplinaDtos {
             String id,
             String nome,
             String codigo,
+            int creditos,
             String cursoId,
             String professorId,
             StatusDisciplina status,

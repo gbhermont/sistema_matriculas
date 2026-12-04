@@ -181,6 +181,7 @@ input:focus, select:focus {
 .badge.ATIVA, .badge.ABERTO { background: var(--success-soft); color: var(--success); }
 .badge.CANCELADA, .badge.FECHADO { background: var(--danger-soft); color: var(--danger); }
 .badge.PLANEJADA { background: var(--primary-soft); color: var(--primary-dark); }
+.badge.ENCERRADA { background: #fef3c7; color: var(--warning); }
 .badge.OBRIGATORIA { background: #fef3c7; color: var(--warning); }
 .badge.OPTATIVA { background: #e0f2fe; color: #0369a1; }
 

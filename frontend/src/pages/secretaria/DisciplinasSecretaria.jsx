@@ -7,7 +7,7 @@ export default function DisciplinasSecretaria() {
   const [disciplinas, setDisciplinas] = useState([])
   const [cursos, setCursos] = useState([])
   const [professores, setProfessores] = useState([])
-  const [form, setForm] = useState({ nome: '', codigo: '', cursoId: '', professorId: '' })
+  const [form, setForm] = useState({ nome: '', codigo: '', creditos: 4, cursoId: '', professorId: '' })
   const [alvo, setAlvo] = useState(null)
   const toast = useToast()
 
@@ -29,10 +29,11 @@ export default function DisciplinasSecretaria() {
       await api.post('/disciplinas', {
         nome: form.nome,
         codigo: form.codigo,
+        creditos: Number(form.creditos),
         cursoId: form.cursoId || null,
         professorId: form.professorId || null,
       })
-      setForm({ nome: '', codigo: '', cursoId: '', professorId: '' })
+      setForm({ nome: '', codigo: '', creditos: 4, cursoId: '', professorId: '' })
       toast.success('Disciplina criada.')
       carregar()
     } catch (err) {
@@ -73,6 +74,10 @@ export default function DisciplinasSecretaria() {
             <label>Código</label>
             <input value={form.codigo} onChange={(e) => setForm({ ...form, codigo: e.target.value })} required />
           </div>
+          <div className="form-group" style={{ maxWidth: 110 }}>
+            <label>Créditos</label>
+            <input type="number" min="0" value={form.creditos} onChange={(e) => setForm({ ...form, creditos: e.target.value })} required />
+          </div>
           <div className="form-group">
             <label>Curso</label>
             <select value={form.cursoId} onChange={(e) => setForm({ ...form, cursoId: e.target.value })}>
@@ -95,15 +100,16 @@ export default function DisciplinasSecretaria() {
         <div className="table-wrap">
           <table>
             <thead>
-              <tr><th>Código</th><th>Nome</th><th>Curso</th><th>Professor</th><th>Status</th><th>Inscritos</th><th></th></tr>
+              <tr><th>Código</th><th>Nome</th><th>Créditos</th><th>Curso</th><th>Professor</th><th>Status</th><th>Inscritos</th><th></th></tr>
             </thead>
             <tbody>
               {disciplinas.length === 0 ? (
-                <tr><td colSpan="7"><div className="empty"><span className="empty-icon">📚</span>Nenhuma disciplina cadastrada.</div></td></tr>
+                <tr><td colSpan="8"><div className="empty"><span className="empty-icon">📚</span>Nenhuma disciplina cadastrada.</div></td></tr>
               ) : disciplinas.map((d) => (
                 <tr key={d.id}>
                   <td>{d.codigo}</td>
                   <td>{d.nome}</td>
+                  <td>{d.creditos}</td>
                   <td>{nomeCurso(d.cursoId)}</td>
                   <td>{nomeProf(d.professorId)}</td>
                   <td><span className={`badge ${d.status}`}>{d.status}</span></td>

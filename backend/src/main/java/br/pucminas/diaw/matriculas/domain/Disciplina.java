@@ -22,6 +22,10 @@ public class Disciplina {
 
     private String codigo;
 
+    /** Número de créditos (carga) da disciplina. */
+    @Builder.Default
+    private int creditos = 4;
+
     private String cursoId;
 
     private String professorId;

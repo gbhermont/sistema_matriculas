@@ -74,6 +74,9 @@ public class MatriculaService {
                 .build();
         matricula = matriculaRepository.save(matricula);
 
+        // Atualiza o status de lotação (ENCERRADA ao atingir a capacidade máxima).
+        disciplinaService.sincronizarLotacao(disciplinaId);
+
         // Notifica o sistema de cobrança (requisito do PO).
         cobrancaService.notificar(alunoId, disciplinaId, periodo.getId());
 
@@ -120,6 +123,9 @@ public class MatriculaService {
 
         matricula.setStatus(StatusMatricula.CANCELADA);
         matriculaRepository.save(matricula);
+
+        // Liberou vaga: reverte ENCERRADA -> PLANEJADA se aplicável.
+        disciplinaService.sincronizarLotacao(matricula.getDisciplinaId());
     }
 
     public List<MatriculaResponse> minhasMatriculas(String alunoId) {

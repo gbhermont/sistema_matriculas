@@ -51,7 +51,7 @@ export default function DisciplinasAluno() {
           <table>
             <thead>
               <tr>
-                <th>Código</th><th>Nome</th><th>Status</th><th>Vagas</th><th>Tipo</th><th></th>
+                <th>Código</th><th>Nome</th><th>Créditos</th><th>Status</th><th>Vagas</th><th>Tipo</th><th></th>
               </tr>
             </thead>
             <tbody>
@@ -59,6 +59,7 @@ export default function DisciplinasAluno() {
                 <tr key={d.id}>
                   <td>{d.codigo}</td>
                   <td>{d.nome}</td>
+                  <td>{d.creditos}</td>
                   <td><span className={`badge ${d.status}`}>{d.status}</span></td>
                   <td>{d.totalMatriculados}/{d.capacidadeMaxima}</td>
                   <td>

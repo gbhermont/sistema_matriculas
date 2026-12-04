@@ -132,7 +132,7 @@ classDiagram
     class Secretaria { +String setor }
     class Curso { +String id +String nome +int creditos +List disciplinaIds }
     class Disciplina {
-        +String id +String nome +String codigo
+        +String id +String nome +String codigo +int creditos
         +String cursoId +String professorId
         +StatusDisciplina status
         +int capacidadeMaxima +int minimoParaAtivar
@@ -192,7 +192,7 @@ classDiagram
 | 1 | Login obrigatório para todos os perfis (aluno, professor, secretaria). | `SecurityConfig`, `AuthService` |
 | 2 | Máximo de **4** disciplinas obrigatórias por aluno/período. | `MatriculaService.validarLimitePorTipo` |
 | 3 | Máximo de **2** disciplinas optativas por aluno/período. | `MatriculaService.validarLimitePorTipo` |
-| 4 | Capacidade máxima de **60** alunos por disciplina. | `MatriculaService.validarCapacidade` |
+| 4 | Capacidade máxima de **60** alunos; ao atingir, a disciplina fica **ENCERRADA** (inscrições encerradas). | `MatriculaService.validarCapacidade` + `DisciplinaService.sincronizarLotacao` |
 | 5 | Matrícula/cancelamento apenas com **período aberto**. | `PeriodoService.periodoAbertoAtual` |
 | 6 | Não permite matrícula duplicada ativa na mesma disciplina. | `MatriculaService.matricular` |
 | 7 | Ao fechar o período: disciplina com **≥ 3** alunos → ATIVA; senão → CANCELADA. | `PeriodoService.fecharEProcessar` |
