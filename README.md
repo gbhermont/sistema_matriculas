@@ -309,7 +309,7 @@ sistema_matriculas/
 ---
 
 ## 👨‍💻 Autores
-
+- **Autor:** Gabriel de Souza Junqueira Hermont
 - **Professor:** João Paulo Carneiro Aramuni
 - **Disciplina:** Desenvolvimento e Integração de Aplicações Web (DIAW) — Engenharia de Software, PUC Minas
 
